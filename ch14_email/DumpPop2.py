@@ -22,7 +22,7 @@ def DumpAPopMessage(host, user, password):
             msg = mimetools.Message(pseudo_file)
             if msg.getheader("Subject")=="Hi from Python":
                 print "Found our test message"
-                print "Body is", `pseudo_file.read()`
+                print "Body is", repr(pseudo_file.read())
                 print a.dele(thisNum)
                 print "Message deleted!"
     finally:

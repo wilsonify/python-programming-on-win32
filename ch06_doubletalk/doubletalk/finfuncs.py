@@ -135,7 +135,7 @@ def test():
 		year = year + YEARLENGTH
 	
 	#sell for six times earnings
-	gym.append(year, profit * 6)
+	gym.append((year, profit * 6))
 
 	#for flow in gym: 
 	#	(date, amount) = flow

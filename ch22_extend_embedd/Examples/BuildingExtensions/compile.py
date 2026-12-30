@@ -442,7 +442,7 @@ class Project:
 	    words = string.split(line)
 	    self.projectname, rest = words[0], words[1:]
 	except TypeError:
-	    raise "Couldn't parse the Setup file!"
+	    raise Exception("Couldn't parse the Setup file!")
 	print "Building project (.dsp) file for", self.projectname
 
 	# parse the words in the line

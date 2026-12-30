@@ -48,7 +48,8 @@ try:
         0, # Not creating file, so no attributes  \
         None ) # No template file
 
-except win32api.error, (code, function, message):
+except win32api.error as e:
+  code, function, message = e.args
   print "The file could not be opened for write mode."
   print "Error", code, "with message", message
 

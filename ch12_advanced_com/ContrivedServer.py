@@ -11,12 +11,8 @@ import win32com.client
 # Although we are able to register our Parent object for debugging,
 # our Child object is not registered, so this wont work. To get
 # the debugging behavior for our wrapped objects, we must do it ourself.
-debugging = 1
-if debugging:
-    from win32com.server.dispatcher import DefaultDebugDispatcher
-    useDispatcher = DefaultDebugDispatcher
-else:
-    useDispatcher = None
+from win32com.server.dispatcher import DefaultDebugDispatcher
+useDispatcher = DefaultDebugDispatcher
 
 # Our Parent object.
 # This is registered, and therefore creatable

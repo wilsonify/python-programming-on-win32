@@ -183,7 +183,7 @@ def testValidator():
     
     endJan99 = asc2sec('31/1/1999')
     datelock = DateWindowValidator('Date Cutoff at end January 1999', endJan99)
-    bs.addValidator(datelock)
+    bs.addValidator(datelock, 'datewindow')
     
     tran = Transaction()
     tran.date = asc2sec('31/12/1998')

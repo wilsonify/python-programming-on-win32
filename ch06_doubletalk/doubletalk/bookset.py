@@ -494,7 +494,8 @@ def test():
 	print 'Bookset created'
 	
 
-	filename = tempfile.mktemp()
+	fd, filename = tempfile.mkstemp()
+	os.close(fd)
 	B.save(filename)
 	B2 = loadBookSet(filename)
 	os.remove(filename)
@@ -518,7 +519,8 @@ def test():
 		return
 	
 	# now try saving as text
-	filename = tempfile.mktemp()
+	fd, filename = tempfile.mkstemp()
+	os.close(fd)
 	B.saveAsText(filename)
 	B4 = BookSet()
 	B4.loadFromText(filename)

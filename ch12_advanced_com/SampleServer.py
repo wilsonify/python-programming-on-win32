@@ -74,7 +74,7 @@ class PythonObject:
 
     def _dynamic_(self, name, lcid, wFlags, args):
         if name=='_value_':
-          return "Python object %s" % `self.obj`
+          return "Python object %s" % repr(self.obj)
         
         # Massage the arguments...
         args = FixArgs(args)
@@ -95,7 +95,7 @@ class PythonObject:
             raise COMException("No attribute of that name", \
                                winerror.DISP_E_MEMBERNOTFOUND)
 
-        print "Found", item, "as", `attr`
+        print "Found", item, "as", repr(attr)
         if (wFlags & pythoncom.DISPATCH_METHOD) and \
            type(item) in [types.BuiltinFunctionType, types.FunctionType, types.ClassType]:
             return MakePythonObject(apply(item, args))

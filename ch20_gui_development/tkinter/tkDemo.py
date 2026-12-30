@@ -179,7 +179,7 @@ class TextDemo(Demo):
 		content = open(sys.argv[0], 'r').read()
 		self.text.insert(AtEnd(), content)
 
-		reg = re.compile('([\t ]*).*\n')
+		reg = re.compile('([\t ]*)[^\n]*\n')
 		pos = 0
 		indentTags = []
 		while 1:

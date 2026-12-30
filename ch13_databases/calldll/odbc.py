@@ -346,7 +346,7 @@ class environment (opaque_handle):
 			if retval == SQL_NO_DATA_FOUND:
 				break
 			elif retval == SQL_SUCCESS:
-				result.append (dsn.trunc(), desc.trunc())
+				result.append ((dsn.trunc(), desc.trunc()))
 			else:
 				raise error, 'SQLDataSources: %d' % retval
 		return result
@@ -371,7 +371,7 @@ class environment (opaque_handle):
 			if retval == SQL_NO_DATA_FOUND:
 				break
 			elif retval == SQL_SUCCESS:
-				result.append (driver.trunc(), attr.trunc())
+				result.append ((driver.trunc(), attr.trunc()))
 			else:
 				raise error, 'SQLDrivers: %d' % retval
 		return result
@@ -840,7 +840,7 @@ class parameter_buffer:
 			self.set_actual_length (self.float_len)
 			self.set = self.set_float
 			self.get = self.get_float
-			self.SQL_TYPE = SQL_DOUBLE
+			self.sql_type = SQL_DOUBLE
 		elif param_type == types.StringType:
 			self.mb = calldll.membuf (length) # c->w
 			self.set = self.set_string
@@ -879,8 +879,7 @@ class parameter_buffer:
 	def set_string (self, value):
 		if (len(value) > self.mb.size()):
 			print 'overflow!', len(value), value
-			raise "Hell!"
-			self.grow (len(value)+1)
+			raise Exception("Hell!")
 		self.mb.write (value)
 		self.set_actual_length (len(value))
 
